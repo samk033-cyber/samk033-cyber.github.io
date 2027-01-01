@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>trip_hotel_world | 국내·해외 실패 없는 숙소 30초 큐레이션</title>
+<meta name="description" content="trip_hotel_world (@trip_hotel_world_kr) — 국내·해외 실패 없는 숙소 30초 큐레이션. 국내 료칸·온천·풀빌라·제주 숙소 5곳의 참고 가격과 예약 정보를 한눈에.">
+<meta name="theme-color" content="#0F1B2D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="trip_hotel_world · 국내·해외 실패 없는 숙소 30초 큐레이션">
+<meta property="og:description" content="국내 료칸·온천·풀빌라·제주 숙소 5곳을 30초 만에 골라 보는 링크 허브.">
+<meta property="og:image" content="./logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1B2D;
+    --navy-deep:#0A1322;
+    --navy-card:#15243B;
+    --gold:#D4AF37;
+    --gold-soft:#E9D28E;
+    --gold-dim:rgba(212,175,55,.45);
+    --text:#F5F3EE;
+    --text-dim:rgba(245,243,238,.68);
+    --text-faint:rgba(245,243,238,.45);
+    --line:rgba(212,175,55,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--navy-deep);}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    color:var(--text);
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .page{
+    position:relative;
+    max-width:480px;
+    min-height:100vh;
+    margin:0 auto;
+    background:
+      radial-gradient(120% 46% at 50% 0%, rgba(212,175,55,.13) 0%, rgba(212,175,55,0) 58%),
+      linear-gradient(180deg,#13233B 0%, var(--navy) 26%, #0D1829 100%);
+    padding-bottom:76px;
+    overflow:hidden;
+  }
+  .page::before{
+    content:"";
+    position:absolute;
+    top:0;left:50%;
+    width:520px;height:520px;
+    transform:translate(-50%,-52%);
+    border-radius:50%;
+    border:1px solid rgba(212,175,55,.12);
+    pointer-events:none;
+  }
+
+  /* ---------- HEADER ---------- */
+  .hero{position:relative;padding:22px 22px 24px;text-align:center;}
+  .topline{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:9.5px;letter-spacing:.26em;color:var(--gold-soft);opacity:.72;
+    font-weight:500;margin-bottom:24px;
+  }
+  .avatar-wrap{
+    width:96px;height:96px;margin:0 auto 16px;border-radius:50%;padding:3px;
+    background:conic-gradient(from 210deg,#7d6420,#D4AF37 25%,#F6E7AE 50%,#D4AF37 75%,#7d6420);
+    box-shadow:0 0 0 1px rgba(212,175,55,.25), 0 12px 30px rgba(0,0,0,.45);
+  }
+  .avatar{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--navy);}
+  .kicker{
+    margin:0 0 6px;font-size:9.5px;letter-spacing:.34em;color:var(--gold);font-weight:500;
+  }
+  h1.brand{
+    margin:0;
+    font-family:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',Georgia,serif;
+    font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.2;color:var(--text);
+  }
+  .handle{margin:6px 0 0;font-size:13px;letter-spacing:.05em;color:var(--gold-soft);font-weight:500;}
+  .tagline{margin:10px 0 0;font-size:14px;letter-spacing:-.01em;color:var(--text-dim);}
+  .yt-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:16px;padding:11px 20px;border-radius:999px;
+    background:linear-gradient(135deg,#E6C661 0%,#D4AF37 55%,#B8962B 100%);
+    color:#0F1B2D;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    text-decoration:none;box-shadow:0 8px 20px rgba(212,175,55,.22);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .yt-btn:active{transform:scale(.98);}
+  .yt-btn svg{width:14px;height:14px;flex:0 0 auto;}
+  .hero-rule{
+    display:block;width:46px;height:1px;margin:22px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    position:sticky;top:0;z-index:10;
+    padding:12px 20px 10px;
+    background:rgba(13,24,41,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(212,175,55,.14);
+    border-bottom:1px solid var(--line);
+  }
+  .search-wrap{position:relative;display:flex;align-items:center;}
+  .search-wrap .ico{
+    position:absolute;left:14px;width:16px;height:16px;color:var(--gold);pointer-events:none;
+  }
+  #search{
+    width:100%;height:46px;border-radius:14px;
+    border:1px solid rgba(212,175,55,.28);
+    background:rgba(245,243,238,.045);
+    color:var(--text);font-family:inherit;font-size:14.5px;
+    padding:0 42px 0 40px;outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #search::placeholder{color:rgba(245,243,238,.42);}
+  #search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+  #search::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
+  #clearSearch{
+    position:absolute;right:8px;width:30px;height:30px;border:0;border-radius:50%;
+    background:rgba(245,243,238,.08);color:var(--text-dim);font-size:15px;line-height:1;
+    cursor:pointer;display:none;align-items:center;justify-content:center;
+  }
+  #clearSearch.show{display:flex;}
+  .tabs{display:flex;gap:6px;margin-top:11px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;white-space:nowrap;cursor:pointer;
+    padding:8px 12px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.26);
+    background:transparent;color:var(--text-dim);
+    font-family:inherit;font-size:12.5px;font-weight:500;letter-spacing:-.01em;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--gold);border-color:var(--gold);color:#0F1B2D;font-weight:700;
+    box-shadow:0 4px 14px rgba(212,175,55,.24);
+  }
+  .result-line{
+    margin:9px 0 0;font-size:11px;line-height:1.5;color:var(--text-faint);letter-spacing:-.01em;
+  }
+  .result-line strong{color:var(--gold-soft);font-weight:600;}
+  .result-line b{color:var(--text-dim);font-weight:500;}
+
+  /* ---------- CARDS ---------- */
+  .cards{padding:18px 20px 0;display:flex;flex-direction:column;gap:18px;}
+  .card{
+    position:relative;
+    padding:20px 19px 19px;
+    border-radius:20px;
+    background:linear-gradient(158deg,rgba(245,243,238,.07) 0%,rgba(245,243,238,.022) 42%,rgba(212,175,55,.045) 100%);
+    border:1px solid rgba(212,175,55,.2);
+    box-shadow:0 14px 34px rgba(0,0,0,.28);
+    overflow:hidden;
+    animation:rise .32s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(212,175,55,.75),transparent);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .ep{
+    display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.5);color:var(--gold);
+    font-family:'Noto Serif KR',Georgia,serif;font-size:10.5px;font-weight:600;letter-spacing:.16em;
+  }
+  .cat-chip{font-size:10.5px;letter-spacing:.1em;color:var(--gold-soft);opacity:.85;}
+  .card h2{
+    margin:0;
+    font-family:'Noto Serif KR','AppleMyungjo',Georgia,serif;
+    font-size:22px;font-weight:700;line-height:1.32;letter-spacing:-.015em;color:var(--text);
+  }
+  .area{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--text-dim);}
+  .visit-badge{
+    display:inline-flex;align-items:center;gap:6px;margin:11px 0 0;
+    padding:5px 11px;border-radius:999px;
+    background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.42);
+    color:var(--gold-soft);font-size:11px;font-weight:500;letter-spacing:-.01em;
+  }
+  .visit-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .price{
+    margin:14px 0 0;
+    font-family:'Noto Serif KR','AppleMyungjo',Georgia,serif;
+    font-size:19px;font-weight:600;line-height:1.36;color:var(--gold-soft);letter-spacing:-.01em;
+  }
+  .price-note{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--text-faint);}
+  .features{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .features li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.5;color:var(--text);}
+  .features li::before{
+    content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;
+    background:var(--gold);transform:rotate(45deg);
+  }
+  .tip{
+    margin:14px 0 0;padding:10px 12px;border-left:2px solid var(--gold);
+    background:rgba(212,175,55,.075);border-radius:0 10px 10px 0;
+    font-size:12.5px;line-height:1.55;color:var(--text-dim);
+  }
+  .tip b{color:var(--gold-soft);font-weight:700;margin-right:6px;}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;height:48px;margin-top:16px;border-radius:14px;
+    font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    text-decoration:none;cursor:pointer;transition:transform .14s ease,opacity .14s ease;
+  }
+  .cta:active{transform:scale(.985);}
+  .cta .arr{font-size:13px;line-height:1;transform:translateY(-1px);}
+  .cta.partner{
+    background:linear-gradient(135deg,#E6C661 0%,#D4AF37 58%,#B8962B 100%);
+    color:#0F1B2D;box-shadow:0 8px 20px rgba(212,175,55,.25);
+  }
+  .cta.guide,.cta.official{
+    background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.55);color:var(--gold-soft);
+  }
+  .cta.pending{
+    background:rgba(245,243,238,.05);border:1px dashed rgba(212,175,55,.38);
+    color:rgba(245,243,238,.55);cursor:default;
+  }
+  .link-note{margin:8px 0 0;font-size:10.5px;line-height:1.45;color:var(--text-faint);text-align:center;}
+  .extras{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;
+    margin:11px 0 0;padding-top:11px;border-top:1px solid rgba(212,175,55,.14);
+  }
+  .extras a{
+    font-size:11.5px;color:var(--text-dim);
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(212,175,55,.45);
+  }
+  .extras a:active{color:var(--gold-soft);}
+
+  /* ---------- EMPTY / FOOT ---------- */
+  .empty{
+    margin:18px 20px 0;padding:34px 20px;border-radius:20px;text-align:center;
+    border:1px dashed rgba(212,175,55,.3);color:var(--text-dim);font-size:13.5px;line-height:1.6;
+  }
+  .empty strong{display:block;color:var(--gold-soft);font-size:15px;margin-bottom:6px;}
+  .empty button{
+    margin-top:14px;padding:9px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.55);
+    background:transparent;color:var(--gold-soft);font-family:inherit;font-size:12.5px;cursor:pointer;
+  }
+  .foot{padding:30px 22px 28px;text-align:center;}
+  .foot .f-brand{
+    font-family:'Noto Serif KR',Georgia,serif;font-size:15px;letter-spacing:.06em;color:var(--gold-soft);
+  }
+  .foot p{margin:8px 0 0;font-size:10.5px;line-height:1.7;color:var(--text-faint);}
+  .foot a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.35);}
+
+  /* ---------- FIXED NOTICE ---------- */
+  .notice{
+    position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;
+    width:100%;max-width:480px;
+    padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(10,19,34,.93);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid rgba(212,175,55,.28);
+    font-size:9.5px;line-height:1.55;letter-spacing:-.01em;color:rgba(245,243,238,.62);
+    text-align:center;
+  }
+  @media (min-width:481px){
+    .page{box-shadow:0 0 0 1px rgba(212,175,55,.14), 0 30px 80px rgba(0,0,0,.55);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="topline"><span>HOTEL CURATION</span><span>VOL. 01</span></div>
+    <div class="avatar-wrap">
+      <img class="avatar" src="./logo.png" alt="trip_hotel_world 로고" width="96" height="96">
+    </div>
+    <p class="kicker">TRIP · HOTEL · WORLD</p>
+    <h1 class="brand">trip_hotel_world</h1>
+    <p class="handle">@trip_hotel_world_kr</p>
+    <p class="tagline">국내·해외 실패 없는 숙소 30초 큐레이션</p>
+    <a class="yt-btn" href="https://www.youtube.com/@trip_hotel_world_kr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+      YouTube에서 영상 보기
+    </a>
+    <span class="hero-rule" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="숙소 검색 및 분류">
+      <div class="search-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="search" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="숙소명·지역 검색 (예: 거제, 제주)" autocomplete="off" aria-label="숙소명 또는 지역 검색">
+        <button id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="숙소 분류"></nav>
+      <p class="result-line"><b id="count">5곳</b> · 표기 가격은 <strong>2026년 11~12월 공개 참고가</strong> · 시즌별 변동</p>
+    </section>
+
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <div id="empty" class="empty" hidden>
+      <strong>검색 결과가 없습니다</strong>
+      다른 지역명(거제·부산·충주·가평·제주)이나 숙소명으로 검색해 보세요.
+      <br><button id="resetAll" type="button">전체 숙소 보기</button>
+    </div>
+
+    <footer class="foot">
+      <div class="f-brand">trip_hotel_world</div>
+      <p>국내·해외 실패 없는 숙소 30초 큐레이션<br>
+      <a href="https://www.youtube.com/@trip_hotel_world_kr" target="_blank" rel="noopener">YouTube @trip_hotel_world_kr</a></p>
+      <p>표기 가격은 2026년 11~12월 공개 참고가 · 시즌별 변동<br>© 2027 trip_hotel_world</p>
+    </footer>
+  </main>
+
+  <div class="notice" role="note">
+    ※ 일부 링크는 제휴(광고) 링크로, 예약 시 일정 수수료를 제공받을 수 있습니다. 표기 가격은 참고용이며 날짜·인원·세금에 따라 달라집니다.
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️ HOTELS — 숙소 데이터 (여기만 고치면 페이지가 바로 바뀝니다)
+
+   booking.kind 값
+     'partner'  → 제휴 링크 (예: 트립닷컴·마이리얼트립 단축 URL) · 버튼 "최저가 예약하기"
+     'official' → 숙소 공식 홈페이지
+     'guide'    → 제휴 전 · 확인된 안내 페이지(트립닷컴 상세 등)
+     'pending'  → 링크 없음 · "제휴 링크 준비 중" 표시
+
+   ▶ 제휴 링크가 나오면 해당 숙소의
+     booking.kind = 'partner', booking.url = '실제 제휴 단축 URL'
+     만 바꾸면 1분 만에 교체 끝. (버튼 문구도 booking.label 로 지정)
+   ===================================================================== */
+const HOTELS = [
+  {
+    id: 'tomonoya',
+    ep: 'EP.01',
+    name: '토모노야 호텔&료칸',
+    area: '거제 · 경주',
+    category: '국내 료칸',
+    badge: null,
+    price: '주중 15~18만 · 주말 23~29만 원대',
+    priceNote: '2인 1박 2식 포함 기준 · 2026년 11~12월 공개 참고가 · 시즌별 변동',
+    features: [
+      '전 객실 히노끼탕',
+      '1박 2식 포함 (석식 화로구이 정찬 · 조식 한상)',
+      '유카타 · 다다미방'
+    ],
+    tip: '물 받기 약 20분 · 주변 상권이 적어 간식은 미리 챙기기',
+    booking: {
+      kind: 'guide',
+      label: '트립닷컴 거제 예약 정보 보기',
+      url: 'https://kr.trip.com/hotels/geoje-si-hotel-detail-4056124/geoje-mongdoll-hotel/'
+    },
+    extras: [
+      { label: '트립닷컴 경주', url: 'https://kr.trip.com/hotels/gyeongju-hotel-detail-71496502/tomonoya-hotel-ryokan-gyeongju/' },
+      { label: '공식 홈페이지 거제', url: 'https://www.tomonoyahotel.kr/' },
+      { label: '공식 홈페이지 경주', url: 'https://tomonoyakj.co.kr/' }
+    ]
+  },
+  {
+    id: 'hoshikage',
+    ep: null,
+    name: '호시카게료칸 동부산',
+    area: '부산 기장',
+    category: '국내 료칸',
+    badge: null,
+    price: '40만 원대 중반~',
+    priceNote: '2026년 11~12월 공개 참고가 · 시즌별 변동',
+    features: [
+      '국내 최대급 히노끼탕',
+      '룸 가이세키 (객실 석식)'
+    ],
+    tip: null,
+    booking: {
+      kind: 'guide',
+      label: '트립닷컴 예약 정보 보기',
+      url: 'https://kr.trip.com/hotels/busan-hotel-detail-100031811/hoshikage-ryokan/'
+    },
+    extras: []
+  },
+  {
+    id: 'youonejae',
+    ep: null,
+    name: '충주 수안보 유원재',
+    area: '충북 충주 · 수안보',
+    category: '온천·풀빌라',
+    badge: null,
+    price: '160~230만 원대',
+    priceNote: '2026년 11~12월 공개 참고가 · 시즌별 변동',
+    features: [
+      '전 객실 개별 정원',
+      '천연 온천 노천탕'
+    ],
+    tip: null,
+    booking: {
+      kind: 'official',
+      label: '유원재 공식 홈페이지',
+      url: 'https://youonejae.com/kor/main/'
+    },
+    extras: []
+  },
+  {
+    id: 'jajamlim',
+    ep: null,
+    name: '가평 자잠림 료칸',
+    area: '경기 가평 · 설악면',
+    category: '국내 료칸',
+    badge: null,
+    price: '27~40만 원대',
+    priceNote: '2026년 11~12월 공개 참고가 · 시즌별 변동',
+    features: [
+      '2025년 신축 독채',
+      '150년 원목 노천 히노끼탕'
+    ],
+    tip: null,
+    booking: {
+      kind: 'official',
+      label: '자잠림 공식 예약 안내',
+      url: 'https://jajamlim.com/reservation'
+    },
+    extras: [
+      { label: '공식 홈페이지', url: 'https://jajamlim.com/' }
+    ]
+  },
+  {
+    id: 'dyneoceano',
+    ep: null,
+    name: '제주 다인오세아노호텔',
+    area: '제주 애월 · 애월해안로',
+    category: '제주·국내',
+    badge: '1월 직접 방문 후기 예정',
+    price: '애월 바다 앞 오션뷰',
+    priceNote: '가격은 날짜·객실별 상이 · 예약 페이지에서 확인',
+    features: [
+      '애월 바다 앞 오션뷰',
+      '루프탑 인피니티풀'
+    ],
+    tip: null,
+    booking: {
+      kind: 'guide',
+      label: '트립닷컴 예약 정보 보기',
+      url: 'https://kr.trip.com/hotels/jeju-hotel-detail-18047640/dyne-oceano-hotel/'
+    },
+    extras: [
+      { label: '공식 홈페이지', url: 'https://dyneoceano.com/index.php/' }
+    ]
+  }
+];
+
+/* ---------- 아래는 렌더링 코드 (보통 손댈 필요 없음) ---------- */
+(function () {
+  const CATS = ['전체', '국내 료칸', '온천·풀빌라', '제주·국내'];
+  const state = { cat: '전체', q: '' };
+
+  const $tabs = document.getElementById('tabs');
+  const $cards = document.getElementById('cards');
+  const $empty = document.getElementById('empty');
+  const $count = document.getElementById('count');
+  const $search = document.getElementById('search');
+  const $clear = document.getElementById('clearSearch');
+  const $reset = document.getElementById('resetAll');
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  // 필터 탭
+  $tabs.innerHTML = CATS.map(function (c) {
+    return '<button class="tab" type="button" role="tab" data-cat="' + esc(c) + '" aria-selected="' + (c === state.cat) + '">' + esc(c) + '</button>';
+  }).join('');
+  $tabs.addEventListener('click', function (e) {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    state.cat = btn.dataset.cat;
+    Array.prototype.forEach.call($tabs.children, function (b) {
+      b.setAttribute('aria-selected', b.dataset.cat === state.cat ? 'true' : 'false');
+    });
+    render();
+  });
+
+  // 검색
+  $search.addEventListener('input', function () {
+    state.q = $search.value;
+    $clear.classList.toggle('show', $search.value.length > 0);
+    render();
+  });
+  $clear.addEventListener('click', function () {
+    $search.value = ''; state.q = '';
+    $clear.classList.remove('show');
+    $search.focus();
+    render();
+  });
+  $reset.addEventListener('click', function () {
+    state.cat = '전체'; state.q = ''; $search.value = '';
+    $clear.classList.remove('show');
+    Array.prototype.forEach.call($tabs.children, function (b) {
+      b.setAttribute('aria-selected', b.dataset.cat === '전체' ? 'true' : 'false');
+    });
+    render();
+  });
+
+  function matches(h) {
+    if (state.cat !== '전체' && h.category !== state.cat) return false;
+    const q = norm(state.q);
+    if (!q) return true;
+    const hay = norm([h.name, h.area, h.category, h.price, h.badge || '',
+      (h.features || []).join(' '), h.tip || ''].join(' '));
+    return hay.indexOf(q) !== -1;
+  }
+
+  function ctaHtml(h) {
+    const b = h.booking || { kind: 'pending' };
+    const label = esc(b.label || '예약 정보 보기');
+    let html = '';
+    if (b.kind === 'partner' && b.url) {
+      html += '<a class="cta partner" href="' + esc(b.url) + '" target="_blank" rel="sponsored noopener">' + label +
+              ' <span class="arr" aria-hidden="true">↗</span></a>' +
+              '<p class="link-note">제휴(광고) 링크 · 예약 시 일정 수수료를 제공받을 수 있습니다.</p>';
+    } else if (b.kind === 'official' && b.url) {
+      html += '<a class="cta official" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + label +
+              ' <span class="arr" aria-hidden="true">↗</span></a>' +
+              '<p class="link-note">현재 공식 홈페이지로 연결 · 제휴 링크 준비 중</p>';
+    } else if (b.kind === 'guide' && b.url) {
+      html += '<a class="cta guide" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + label +
+              ' <span class="arr" aria-hidden="true">↗</span></a>' +
+              '<p class="link-note">제휴 링크 준비 중 · 현재는 일반 안내 페이지로 연결</p>';
+    } else {
+      html += '<button class="cta pending" type="button" disabled>제휴 링크 준비 중</button>' +
+              '<p class="link-note">예약 링크가 준비되는 대로 이 버튼이 열립니다.</p>';
+    }
+    if (h.extras && h.extras.length) {
+      html += '<div class="extras">' + h.extras.map(function (x) {
+        return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a>';
+      }).join('') + '</div>';
+    }
+    return html;
+  }
+
+  function cardHtml(h) {
+    return '<article class="card">' +
+      '<div class="card-top">' +
+        '<span class="ep">' + esc(h.ep || 'PICK') + '</span>' +
+        '<span class="cat-chip">' + esc(h.category) + '</span>' +
+      '</div>' +
+      '<h2>' + esc(h.name) + '</h2>' +
+      '<p class="area">' + esc(h.area) + '</p>' +
+      (h.badge ? '<span class="visit-badge">' + esc(h.badge) + '</span>' : '') +
+      '<p class="price">' + esc(h.price) + '</p>' +
+      (h.priceNote ? '<p class="price-note">' + esc(h.priceNote) + '</p>' : '') +
+      (h.features && h.features.length
+        ? '<ul class="features">' + h.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
+        : '') +
+      (h.tip ? '<p class="tip"><b>꿀팁</b>' + esc(h.tip) + '</p>' : '') +
+      ctaHtml(h) +
+    '</article>';
+  }
+
+  function render() {
+    const list = HOTELS.filter(matches);
+    $count.textContent = list.length + '곳';
+    $cards.innerHTML = list.map(cardHtml).join('');
+    $empty.hidden = list.length !== 0;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
