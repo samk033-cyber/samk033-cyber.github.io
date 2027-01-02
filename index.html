@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>픽앤바이 Pick &amp; Buy · 영상 속 상품 번호 모음 + 겨울 호텔·리조트 특가</title>
-  <meta name="description" content="유튜브·인스타 픽앤바이 영상 번호로 최저가와 스펙을 바로 찾는 링크 모음 페이지 — 겨울 호텔·리조트 특가 TOP 3 포함" />
+  <title>생각팩토리 · 생활꿀팁 · 영상에 나온 상품 모음</title>
+  <meta name="description" content="유튜브·인스타 생각팩토리 · 생활꿀팁(@pickandbuy_kr) 영상에 나온 상품을 확인 날짜와 함께 모은 페이지 — 쿠팡에서 오늘 가격을 바로 확인하세요" />
   <style>
     :root {
       --bg: #FAF9F6;
@@ -280,15 +280,30 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <div class="brand">🛍️ PICK &amp; BUY · 픽앤바이</div>
-      <h1>영상 속 상품 번호 모음</h1>
-      <p>쇼츠·릴스 번호(예: <strong>4호A</strong>, <strong>9호B</strong>)를 검색해서 최저가와 스펙을 바로 확인하세요.</p>
+    <div class="disclosure">
+      ※ 이 페이지의 일부 링크는 <strong>쿠팡 파트너스 활동의 일환</strong>으로, 이에 따른 일정액의 수수료를 제공받습니다. 표기 가격은 각 확인일 기준이며, 실제 가격은 쿠팡에서 달라질 수 있습니다.
     </div>
 
-    <div class="disclosure">
-      ※ 이 페이지의 일부 링크는 <strong>쿠팡 파트너스 활동의 일환</strong>으로, 이에 따른 일정액의 수수료를 제공받습니다. 표기 가격은 각 조회 기준일 기준이며 실시간 변동될 수 있습니다.
+    <div class="hero">
+      <div class="brand">🛍️ 생각팩토리 · 생활꿀팁</div>
+      <h1>영상에 나온 상품 모음</h1>
+      <p>영상에 나온 상품을 확인 날짜와 함께 모았어요. 번호(예: <strong>4호A</strong>, <strong>9호B</strong>)나 상품명으로 찾고, 버튼을 누르면 쿠팡에서 오늘 가격을 바로 볼 수 있어요.</p>
     </div>
+
+    <div class="search-box">
+      <span class="icon">🔎</span>
+      <input id="q" type="search" placeholder="번호 또는 상품명 검색 (예: 4호, 가습기, 패딩부츠)" aria-label="상품 검색" />
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">전체 (20)</button>
+      <button class="chip" data-cat="heating">단열 · 난방</button>
+      <button class="chip" data-cat="humid">가습 · 케어</button>
+      <button class="chip" data-cat="fashion">방한 패션</button>
+    </div>
+
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty">일치하는 상품이 없어요. 번호(예: 4호A)나 짧은 키워드로 다시 검색해 보세요!</div>
 
     <!-- ── 🏨 겨울 호텔·리조트 특가 (2026-12-26 추가) ──
          가격 출처: 쿠팡 골드박스 관측가(골드박스 투데이) + 2026-12-26 11:02~11:15 KST 쿠팡트래블 실시간 확인
@@ -382,23 +397,6 @@
       <p class="hotel-disclosure">※ 위 호텔·리조트 카드의 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 쿠팡트래블 상품이며 표기 가격은 각 확인 시점 기준으로 실제 결제가와 다를 수 있습니다.</p>
     </section>
 
-    <div class="hotel-divider">🎬 영상 속 상품 번호</div>
-
-    <div class="search-box">
-      <span class="icon">🔎</span>
-      <input id="q" type="search" placeholder="번호 또는 상품명 검색 (예: 4호, 가습기, 패딩부츠)" aria-label="상품 검색" />
-    </div>
-
-    <div class="filters" id="filters">
-      <button class="chip active" data-cat="all">전체 (19)</button>
-      <button class="chip" data-cat="heating">단열 · 난방</button>
-      <button class="chip" data-cat="humid">가습 · 케어</button>
-      <button class="chip" data-cat="fashion">방한 패션</button>
-    </div>
-
-    <div class="list" id="list"></div>
-    <div class="empty" id="empty">일치하는 상품이 없어요. 번호(예: 4호A)나 짧은 키워드로 다시 검색해 보세요!</div>
-
     <div class="sublinks">
       <span>📺 공식 채널</span>
       <span>
@@ -407,36 +405,42 @@
     </div>
     <div class="latest">
       <span>최신 쇼츠</span>
-      <a href="https://youtube.com/shorts/_EZ56J4Jt5w" target="_blank" rel="noopener">14호 배수구 머리카락 3초 컷 ▶</a>
-      <a href="https://youtube.com/shorts/y0k02OF8d54" target="_blank" rel="noopener">7호 핫팩 vs 수면양말 ▶</a>
-      <a href="https://youtube.com/shorts/QJSKzw5cCzI" target="_blank" rel="noopener">8호 털슬리퍼 vs 방한화 ▶</a>
-      <a href="https://youtube.com/shorts/ljHf7jK1wqg" target="_blank" rel="noopener">9호 컨벡션 vs PTC ▶</a>
-      <a href="https://youtube.com/shorts/UydDN7s358I" target="_blank" rel="noopener">10호 무선 미니 vs 4L ▶</a>
+      <a href="https://youtube.com/shorts/mtx0dYQ7v40" target="_blank" rel="noopener">월세 세액공제 한도 1,400만원 ▶</a>
+      <a href="https://youtube.com/shorts/AN3m3zV19tg" target="_blank" rel="noopener">영하 14도 TPMS 경고등 ▶</a>
+      <a href="https://youtube.com/shorts/wwCc3yt2fdg" target="_blank" rel="noopener">연말정산 간소화 안 뜨는 영수증 ▶</a>
     </div>
   </div>
 
   <script>
     const ITEMS = [
-      { id: "14호", cat: "humid", title: "생활꾸밈 사각사각 배수구 거름망 10p (150×150mm, 그레이)", price: "5,900원", date: "2026-12-25", note: "1장당 590원 · 리뷰 3,599 · ★4.5 · 머리카락 3초 컷 · 물기 있으면 안 붙음 (검색 결과 링크)", url: "https://link.coupang.com/a/jLaeBW5lim", yt: "https://youtube.com/shorts/_EZ56J4Jt5w" },
-      { id: "10호A", cat: "humid", title: "SUNGOD J8 무선 미니 가습기 (500ml)", price: "18,800원", date: "2026-12-24", note: "듀얼 미스트 · 타이머 2/5/8시간 · 방 전체는 무리", url: "https://link.coupang.com/a/jJVwQCj4KW", yt: "https://youtube.com/shorts/UydDN7s358I" },
-      { id: "10호B", cat: "humid", title: "에어보나 4L 대용량 가습기 (AB-A70UH)", price: "23,900원", date: "2026-12-24", note: "25W · 250ml/h · 통세척 · 바닥 물기 후기", url: "https://link.coupang.com/a/jJVx41lTHw", yt: "https://youtube.com/shorts/UydDN7s358I" },
-      { id: "9호A", cat: "heating", title: "홈플래닛 리모컨 컨벡션 히터 (NDFL1709R)", price: "49,990원", date: "2026-12-24", note: "2,000W · 무풍·무소음 · 예열 느림 · 작은 방용", url: "https://link.coupang.com/a/jJVtONVn4e", yt: "https://youtube.com/shorts/ljHf7jK1wqg" },
-      { id: "9호B", cat: "heating", title: "한경희 PTC 타워형 온풍기 (HAAN-P5000)", price: "52,900원", date: "2026-12-24", note: "1단 1,000W·2단 2,000W · 팬 소음 · 건조함", url: "https://link.coupang.com/a/jJVu7QGCCi", yt: "https://youtube.com/shorts/ljHf7jK1wqg" },
-      { id: "8호A", cat: "fashion", title: "프로월드컵 털 방한 슬리퍼", price: "15,780원", date: "2026-12-24", note: "평점 5.0 · 실내용 · 빙판길 미끄럼 · 한 사이즈 업", url: "https://link.coupang.com/a/jJVpokhXEq", yt: "https://youtube.com/shorts/QJSKzw5cCzI" },
-      { id: "8호B", cat: "fashion", title: "SNRD 방한슬립온 SN617", price: "17,900원", date: "2026-12-24", note: "방수 소재 · 사이즈 작게 · 한 치수 업 (검색 결과 링크)", url: "https://link.coupang.com/a/jJVBwzFhWS", yt: "https://youtube.com/shorts/QJSKzw5cCzI" },
-      { id: "7호A", cat: "heating", title: "손일병 핫팩 100g 60개", price: "36,000원", date: "2026-12-24", note: "개당 600원 · 최대 15시간 · 저온화상 주의", url: "https://link.coupang.com/a/jJVmhYSobQ", yt: "https://youtube.com/shorts/y0k02OF8d54" },
-      { id: "7호B", cat: "fashion", title: "이지하임 수면양말 4켤레", price: "7,900원", date: "2026-12-24", note: "한 켤레 1,975원 · 평점 4.7 · 집 전용 · 얇음", url: "https://link.coupang.com/a/jJVn1xEuDk", yt: "https://youtube.com/shorts/y0k02OF8d54" },
-      { id: "6호A", cat: "fashion", title: "유세븐 남성용 방한 패딩 부츠 (DM701)", price: "19,900원 (쿠폰 18,900원)", date: "2026-12-24", note: "막 신기 가성비 · 털 빠짐/지퍼 체크", url: "https://link.coupang.com/a/jJAOgGec9s", yt: "https://youtube.com/shorts/wNMyvJVeDkg" },
-      { id: "6호B", cat: "fashion", title: "아디다스 삼바홈 방한 패딩화", price: "62,080원", date: "2026-12-24", note: "브랜드 감성 · 로우탑이라 발목 바람 체크", url: "https://link.coupang.com/a/jJAPBqnMCO", yt: "https://youtube.com/shorts/wNMyvJVeDkg" },
-      { id: "5호A", cat: "heating", title: "홈플래닛 탁상 미니 온풍기 (NDQ2531)", price: "9,990원", date: "2026-12-24", note: "500W · 책상 손 녹이기용 · 팬 소음 체크", url: "https://link.coupang.com/a/jJALlvYoHQ", yt: "https://youtube.com/shorts/F6Mj2NUrJeU" },
-      { id: "5호B", cat: "heating", title: "신일 미니 캠핑 석영관 발난로 (SEH-PN600W)", price: "25,900원", date: "2026-12-24", note: "800W · 조용한 복사열 · 근접 화상 주의", url: "https://link.coupang.com/a/jJAM3UzerA", yt: "https://youtube.com/shorts/F6Mj2NUrJeU" },
-      { id: "4호A", cat: "humid", title: "홈플래닛 초음파 가습기 4L (H1001D11)", price: "23,690원", date: "2026-12-24", note: "18W 저전력 · 정기 수조 세척 필수", url: "https://link.coupang.com/a/jJAIrusbXo", yt: "https://youtube.com/shorts/SrerCbVmCKk" },
-      { id: "4호B", cat: "humid", title: "신일 가열식 가습기 (SUH-R3000FR)", price: "59,000원", date: "2026-12-24", note: "500W 위생 강점 · 전기료/소음/화상 주의", url: "https://link.coupang.com/a/jJAJPtMcY8", yt: "https://youtube.com/shorts/SrerCbVmCKk" },
-      { id: "3호A", cat: "heating", title: "바로문풍지 사계절 우레탄 (3m×3개)", price: "3,650원", date: "2026-12-23", note: "틈새 외풍 차단 · 리뷰 2.3만+", url: "https://link.coupang.com/a/jHO5MYMPGS", yt: "https://youtube.com/shorts/o3eBarWOW5w" },
-      { id: "3호B", cat: "heating", title: "코멧 단열 뽁뽁이 (100cm×5m)", price: "7,990원", date: "2026-12-23", note: "유리창 냉기 차단 · 둘 다 사도 11,640원", url: "https://link.coupang.com/a/jHO6TvpAXc", yt: "https://youtube.com/shorts/o3eBarWOW5w" },
-      { id: "2호", cat: "heating", title: "한일의료기 탄소 전기요 중형 (HL-D205)", price: "27,900원", date: "2026-12-21", note: "보일러 절약 1인용 · 사이즈 확인", url: "https://link.coupang.com/a/jE8s3cVGYC", yt: "https://youtube.com/shorts/tZdXPZtkddw" },
-      { id: "1호", cat: "humid", title: "필립스 보풀제거기 (GC026/00)", price: "9,520원", date: "2026-12-21", note: "니트·코트 관리 필수템 · 얇은 원단 주의", url: "https://link.coupang.com/a/jE65JxpcDA", yt: "https://youtube.com/shorts/3InVmrUjCwM" }
+      { id: "방한커튼", cat: "heating", title: "타이거라이프 사이드형 자동자석 방한커튼 (현관 방풍비닐)", price: "22,900원", date: "2027-01-02", note: "90×210·100×220cm 22,900원 · 110×220cm 24,900원 · 1/2 확인, 달라질 수 있어요", url: "https://link.coupang.com/a/jYhlqBW04W", yt: "" },
+      { id: "14호", cat: "humid", title: "생활꾸밈 사각사각 배수구 거름망 10p (150×150mm, 그레이)", price: "가격은 쿠팡에서 확인", date: "", note: "리뷰 3,599 · ★4.5 · 머리카락 3초 컷 · 물기 있으면 안 붙음 (검색 결과 링크)", url: "https://link.coupang.com/a/jLaeBW5lim", yt: "https://youtube.com/shorts/_EZ56J4Jt5w" },
+      { id: "10호A", cat: "humid", title: "SUNGOD J8 무선 미니 가습기 (500ml)", price: "가격은 쿠팡에서 확인", date: "", note: "듀얼 미스트 · 타이머 2/5/8시간 · 방 전체는 무리", url: "https://link.coupang.com/a/jJVwQCj4KW", yt: "https://youtube.com/shorts/UydDN7s358I" },
+      { id: "10호B", cat: "humid", title: "에어보나 4L 대용량 가습기 (AB-A70UH)", price: "가격은 쿠팡에서 확인", date: "", note: "25W · 250ml/h · 통세척 · 바닥 물기 후기", url: "https://link.coupang.com/a/jJVx41lTHw", yt: "https://youtube.com/shorts/UydDN7s358I" },
+      { id: "9호A", cat: "heating", title: "홈플래닛 리모컨 컨벡션 히터 (NDFL1709R)", price: "가격은 쿠팡에서 확인", date: "", note: "2,000W · 무풍·무소음 · 예열 느림 · 작은 방용", url: "https://link.coupang.com/a/jJVtONVn4e", yt: "https://youtube.com/shorts/ljHf7jK1wqg" },
+      { id: "9호B", cat: "heating", title: "한경희 PTC 타워형 온풍기 (HAAN-P5000)", price: "가격은 쿠팡에서 확인", date: "", note: "1단 1,000W·2단 2,000W · 팬 소음 · 건조함", url: "https://link.coupang.com/a/jJVu7QGCCi", yt: "https://youtube.com/shorts/ljHf7jK1wqg" },
+      { id: "8호A", cat: "fashion", title: "프로월드컵 털 방한 슬리퍼", price: "가격은 쿠팡에서 확인", date: "", note: "평점 5.0 · 실내용 · 빙판길 미끄럼 · 한 사이즈 업", url: "https://link.coupang.com/a/jJVpokhXEq", yt: "https://youtube.com/shorts/QJSKzw5cCzI" },
+      { id: "8호B", cat: "fashion", title: "SNRD 방한슬립온 SN617", price: "가격은 쿠팡에서 확인", date: "", note: "방수 소재 · 사이즈 작게 · 한 치수 업 (검색 결과 링크)", url: "https://link.coupang.com/a/jJVBwzFhWS", yt: "https://youtube.com/shorts/QJSKzw5cCzI" },
+      { id: "7호A", cat: "heating", title: "손일병 핫팩 100g 60개", price: "가격은 쿠팡에서 확인", date: "", note: "최대 15시간 · 저온화상 주의", url: "https://link.coupang.com/a/jJVmhYSobQ", yt: "https://youtube.com/shorts/y0k02OF8d54" },
+      { id: "7호B", cat: "fashion", title: "이지하임 수면양말 4켤레", price: "가격은 쿠팡에서 확인", date: "", note: "평점 4.7 · 집 전용 · 얇음", url: "https://link.coupang.com/a/jJVn1xEuDk", yt: "https://youtube.com/shorts/y0k02OF8d54" },
+      { id: "6호A", cat: "fashion", title: "유세븐 남성용 방한 패딩 부츠 (DM701)", price: "가격은 쿠팡에서 확인", date: "", note: "막 신기 가성비 · 털 빠짐/지퍼 체크", url: "https://link.coupang.com/a/jJAOgGec9s", yt: "https://youtube.com/shorts/wNMyvJVeDkg" },
+      { id: "6호B", cat: "fashion", title: "아디다스 삼바홈 방한 패딩화", price: "가격은 쿠팡에서 확인", date: "", note: "브랜드 감성 · 로우탑이라 발목 바람 체크", url: "https://link.coupang.com/a/jJAPBqnMCO", yt: "https://youtube.com/shorts/wNMyvJVeDkg" },
+      { id: "5호A", cat: "heating", title: "홈플래닛 탁상 미니 온풍기 (NDQ2531)", price: "가격은 쿠팡에서 확인", date: "", note: "500W · 책상 손 녹이기용 · 팬 소음 체크", url: "https://link.coupang.com/a/jJALlvYoHQ", yt: "https://youtube.com/shorts/F6Mj2NUrJeU" },
+      { id: "5호B", cat: "heating", title: "신일 미니 캠핑 석영관 발난로 (SEH-PN600W)", price: "가격은 쿠팡에서 확인", date: "", note: "800W · 조용한 복사열 · 근접 화상 주의", url: "https://link.coupang.com/a/jJAM3UzerA", yt: "https://youtube.com/shorts/F6Mj2NUrJeU" },
+      { id: "4호A", cat: "humid", title: "홈플래닛 초음파 가습기 4L (H1001D11)", price: "가격은 쿠팡에서 확인", date: "", note: "18W 저전력 · 정기 수조 세척 필수", url: "https://link.coupang.com/a/jJAIrusbXo", yt: "https://youtube.com/shorts/SrerCbVmCKk" },
+      { id: "4호B", cat: "humid", title: "신일 가열식 가습기 (SUH-R3000FR)", price: "가격은 쿠팡에서 확인", date: "", note: "500W 위생 강점 · 전기료/소음/화상 주의", url: "https://link.coupang.com/a/jJAJPtMcY8", yt: "https://youtube.com/shorts/SrerCbVmCKk" },
+      { id: "3호A", cat: "heating", title: "바로문풍지 사계절 우레탄 (3m×3개)", price: "가격은 쿠팡에서 확인", date: "", note: "틈새 외풍 차단 · 리뷰 2.3만+", url: "https://link.coupang.com/a/jHO5MYMPGS", yt: "https://youtube.com/shorts/o3eBarWOW5w" },
+      { id: "3호B", cat: "heating", title: "코멧 단열 뽁뽁이 (100cm×5m)", price: "가격은 쿠팡에서 확인", date: "", note: "유리창 냉기 차단", url: "https://link.coupang.com/a/jHO6TvpAXc", yt: "https://youtube.com/shorts/o3eBarWOW5w" },
+      { id: "2호", cat: "heating", title: "한일의료기 탄소 전기요 중형 (HL-D205)", price: "가격은 쿠팡에서 확인", date: "", note: "보일러 절약 1인용 · 사이즈 확인", url: "https://link.coupang.com/a/jE8s3cVGYC", yt: "https://youtube.com/shorts/tZdXPZtkddw" },
+      { id: "1호", cat: "humid", title: "필립스 보풀제거기 (GC026/00)", price: "가격은 쿠팡에서 확인", date: "", note: "니트·코트 관리 필수템 · 얇은 원단 주의", url: "https://link.coupang.com/a/jE65JxpcDA", yt: "https://youtube.com/shorts/3InVmrUjCwM" }
     ];
+
+    /* ── 2027-01-04 10:02 '겨울4가지' 게시 후 공개 예정 (지금은 화면에 노출하지 않음 — 주석 보관)
+      { id: "겨울1", cat: "heating", title: "스카치 물흡수 테이프 2개", price: "9,400원", date: "2027-01-02", note: "1/2 확인, 달라질 수 있어요", url: "https://link.coupang.com/a/jYyqB5UWRw", yt: "" },
+      { id: "겨울2", cat: "heating", title: "바로문풍지 10개", price: "9,900원", date: "2027-01-02", note: "1/2 확인, 달라질 수 있어요", url: "https://link.coupang.com/a/jYysfkWolE", yt: "" },
+      { id: "겨울3", cat: "heating", title: "탐사 3중 에어캡 10m", price: "9,680원", date: "2027-01-02", note: "1/2 확인, 달라질 수 있어요", url: "https://link.coupang.com/a/jYytr9LaWz", yt: "" },
+      { id: "겨울4", cat: "heating", title: "리빙굿 정전기 방지 스프레이 8개", price: "8,200원", date: "2027-01-02", note: "1/2 확인, 달라질 수 있어요", url: "https://link.coupang.com/a/jYyuG4XptY", yt: "" }
+    → 1/4 10:02 게시 뒤 ITEMS 맨 위에 추가하고 아래 주석을 해제 */
 
     let activeCat = "all";
     const listEl = document.getElementById("list");
@@ -451,18 +455,21 @@
         return catOk && (!q || text.includes(q));
       });
       listEl.innerHTML = filtered.map(it => {
+        const dateTxt = it.date ? ` (${it.date} 기준)` : "";
+        const ytBtn = it.yt ? `\n          <a class="ytbtn" href="${it.yt}" target="_blank" rel="noopener noreferrer" title="이 상품 영상 보기" aria-label="${it.id} 영상 보기">▶</a>` : "";
         return `<div class="card">
           <a class="card-main" href="${it.url}" target="_blank" rel="noopener noreferrer">
             <div>
               <span class="badge">${it.id}</span>
               <div class="title">${it.title}</div>
-              <div class="meta"><strong>${it.price}</strong> · ${it.note} (${it.date} 기준)</div>
+              <div class="meta"><strong>${it.price}</strong> · ${it.note}${dateTxt}</div>
             </div>
-            <div class="cta">최저가 →</div>
-          </a>
-          <a class="ytbtn" href="${it.yt}" target="_blank" rel="noopener noreferrer" title="이 상품 영상 보기" aria-label="${it.id} 영상 보기">▶</a>
+            <div class="cta">가격 확인 →</div>
+          </a>${ytBtn}
         </div>`;
       }).join("");
+      const allChip = document.querySelector('.chip[data-cat="all"]');
+      if (allChip) allChip.textContent = "전체 (" + ITEMS.length + ")";
       emptyEl.style.display = filtered.length ? "none" : "block";
     }
 
